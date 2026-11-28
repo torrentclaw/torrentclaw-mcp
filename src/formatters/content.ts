@@ -8,6 +8,9 @@ import type {
   RecentItem,
 } from "../types.js";
 
+const API_KEY_NOTICE =
+  "Magnet links, info hashes, and torrent downloads require a free API key. Register at https://torrentclaw.com/register";
+
 function formatSize(bytes: string | null): string {
   if (!bytes) return "?";
   const b = parseInt(bytes, 10);
@@ -49,10 +52,12 @@ function formatTorrent(t: TorrentInfo, compact?: boolean): string {
     line += ` | S${String(t.season).padStart(2, "0")}${ep}`;
   }
 
-  line += `\n    Info hash: ${t.infoHash}`;
-  if (compact) {
-    line += `\n    Magnet: magnet:?xt=urn:btih:${t.infoHash}`;
-  } else if (t.magnetUrl) {
+  // Anonymous API responses omit infoHash/magnetUrl: never print "undefined" or a broken magnet.
+  if (t.infoHash) {
+    line += `\n    Info hash: ${t.infoHash}`;
+    if (compact) line += `\n    Magnet: magnet:?xt=urn:btih:${t.infoHash}`;
+  }
+  if (!compact && t.magnetUrl) {
     line += `\n    Magnet: ${t.magnetUrl}`;
   }
   if (t.torrentUrl) {
@@ -180,6 +185,15 @@ export function formatSearchResults(
         : "";
     headerParts.push(
       `Detected season/episode: S${String(data.parsedSeason).padStart(2, "0")}${ep}`,
+    );
+  }
+
+  const missingHashes = data.results.some((r) =>
+    r.torrents.some((t) => !t.infoHash),
+  );
+  if (data._notice || missingHashes) {
+    headerParts.push(
+      `🔑 ${data._notice ?? API_KEY_NOTICE} — then set TORRENTCLAW_API_KEY in the MCP server environment.`,
     );
   }
 

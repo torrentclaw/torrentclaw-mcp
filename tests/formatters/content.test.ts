@@ -1385,6 +1385,90 @@ describe("formatSearchResults", () => {
     expect(text).toContain("No torrents available for S04E01");
     expect(text).toContain("1 torrents available for other seasons");
   });
+
+  describe("anonymous response (no API key)", () => {
+    const notice =
+      "Magnet links, info hashes, and torrent downloads require a free API key. Register at https://torrentclaw.com/register";
+    const anon = (withNotice: boolean): SearchResponse => ({
+      total: 1,
+      page: 1,
+      pageSize: 10,
+      ...(withNotice ? { _notice: notice } : {}),
+      results: [
+        {
+          id: 69657,
+          imdbId: "tt0133093",
+          tmdbId: "603",
+          contentType: "movie",
+          title: "The Matrix",
+          titleOriginal: "The Matrix",
+          year: 1999,
+          overview: null,
+          posterUrl: null,
+          backdropUrl: null,
+          genres: null,
+          ratingImdb: "8.7",
+          ratingTmdb: null,
+          hasTorrents: true,
+          // Real anonymous payload: no infoHash / magnetUrl / torrentUrl keys.
+          torrents: [
+            {
+              rawTitle: "The.Matrix.1999.2160p",
+              quality: "2160p",
+              codec: "hevc",
+              sourceType: "bluray",
+              sizeBytes: "21582370406",
+              seeders: 121,
+              leechers: 4,
+              source: "yts",
+              qualityScore: 95,
+              uploadedAt: null,
+              languages: ["en"],
+              audioCodec: null,
+              hdrType: "DV+HDR10",
+              releaseGroup: null,
+              isProper: false,
+              isRepack: false,
+              isRemastered: false,
+            },
+          ],
+        },
+      ],
+    });
+
+    it.each([false, true])(
+      "never prints undefined or a broken magnet (compact=%s)",
+      (compact) => {
+        const text = formatSearchResults(anon(true), { compact });
+        expect(text).not.toContain("undefined");
+        expect(text).not.toContain("Info hash:");
+        expect(text).not.toContain("Magnet:");
+        expect(text).toContain("2160p bluray hevc DV+HDR10");
+      },
+    );
+
+    it("surfaces the API notice and how to configure the key", () => {
+      const text = formatSearchResults(anon(true));
+      expect(text).toContain(`🔑 ${notice}`);
+      expect(text).toContain("TORRENTCLAW_API_KEY");
+    });
+
+    it("falls back to a default notice when hashes are missing without _notice", () => {
+      const text = formatSearchResults(anon(false));
+      expect(text).toContain("https://torrentclaw.com/register");
+    });
+
+    it("shows no notice when the response has hashes", () => {
+      const data = anon(false);
+      data.results[0].torrents[0].infoHash =
+        "aaf1e71c0a0e3b1c0f1a2b3c4d5e6f7a8b9c0d1e";
+      const text = formatSearchResults(data, { compact: true });
+      expect(text).not.toContain("🔑");
+      expect(text).toContain(
+        "Magnet: magnet:?xt=urn:btih:aaf1e71c0a0e3b1c0f1a2b3c4d5e6f7a8b9c0d1e",
+      );
+    });
+  });
 });
 
 describe("formatPopularResults", () => {

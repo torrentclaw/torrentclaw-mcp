@@ -25,7 +25,8 @@ export interface VideoInfo {
 }
 
 export interface TorrentInfo {
-  infoHash: string;
+  /** Omitted by the API when no API key is sent. */
+  infoHash?: string;
   rawTitle: string | null;
   quality: string | null;
   codec: string | null;
@@ -33,8 +34,8 @@ export interface TorrentInfo {
   sizeBytes: string | null;
   seeders: number;
   leechers: number;
-  magnetUrl: string | null;
-  torrentUrl: string | null;
+  magnetUrl?: string | null;
+  torrentUrl?: string | null;
   source: string;
   qualityScore: number | null;
   uploadedAt: string | null;
@@ -93,6 +94,8 @@ export interface SearchResponse {
   pageSize: number;
   parsedSeason?: number;
   parsedEpisode?: number;
+  /** Present on anonymous (no API key) responses, which omit infoHash/magnetUrl. */
+  _notice?: string;
   results: SearchResult[];
 }
 
