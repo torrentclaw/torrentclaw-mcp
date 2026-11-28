@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.3](https://github.com/torrentclaw/torrentclaw-mcp/compare/v0.2.2...v0.2.3) (2026-11-28)
+
+### Bug Fixes
+
+- hide missing info hash/magnet and surface API key notice ([5cdea4c](https://github.com/torrentclaw/torrentclaw-mcp/commit/5cdea4c5d31c3a8a5643667376a42029a6df9255)), refs [#4](https://github.com/torrentclaw/torrentclaw-mcp/issues/4)
+- **docs:** pin 0.2.3, recommend API key and add the `torrentclaw-mcp` npm alias
+
 ## [0.2.2](https://github.com/torrentclaw/torrentclaw-mcp/compare/v0.2.1...v0.2.2) (2026-02-16)
 
 ### Features

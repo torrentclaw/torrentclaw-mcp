@@ -1,6 +1,6 @@
 {
   "name": "@torrentclaw/mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "MCP server for TorrentClaw — search and discover movies and TV shows with torrent downloads, magnet links, streaming availability, and cast/crew metadata",
   "type": "module",
   "bin": {
