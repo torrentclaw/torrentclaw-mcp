@@ -1,6 +1,6 @@
 {
   "name": "torrentclaw-mcp",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "description": "Alias of @torrentclaw/mcp, the official TorrentClaw MCP server. Prefer installing @torrentclaw/mcp directly.",
   "type": "module",
   "bin": {
@@ -11,7 +11,7 @@
     "index.js"
   ],
   "dependencies": {
-    "@torrentclaw/mcp": "0.2.1"
+    "@torrentclaw/mcp": "0.2.3"
   },
   "engines": {
     "node": ">=18"
