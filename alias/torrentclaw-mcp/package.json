@@ -1,0 +1,32 @@
+{
+  "name": "torrentclaw-mcp",
+  "version": "0.2.1",
+  "description": "Alias of @torrentclaw/mcp, the official TorrentClaw MCP server. Prefer installing @torrentclaw/mcp directly.",
+  "type": "module",
+  "bin": {
+    "torrentclaw-mcp": "index.js"
+  },
+  "main": "./index.js",
+  "files": [
+    "index.js"
+  ],
+  "dependencies": {
+    "@torrentclaw/mcp": "0.2.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "torrentclaw"
+  ],
+  "author": "TorrentClaw (https://torrentclaw.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torrentclaw/torrentclaw-mcp.git",
+    "directory": "alias/torrentclaw-mcp"
+  },
+  "homepage": "https://github.com/torrentclaw/torrentclaw-mcp#readme"
+}

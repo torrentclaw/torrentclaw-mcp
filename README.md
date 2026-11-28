@@ -1,6 +1,6 @@
 # torrentclaw-mcp
 
-[![npm version](https://img.shields.io/npm/v/torrentclaw-mcp)](https://www.npmjs.com/package/torrentclaw-mcp)
+[![npm version](https://img.shields.io/npm/v/%40torrentclaw%2Fmcp)](https://www.npmjs.com/package/@torrentclaw/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/torrentclaw/torrentclaw-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/torrentclaw/torrentclaw-mcp/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
@@ -12,8 +12,10 @@ torrentclaw-mcp is developed by [TorrentClaw](https://torrentclaw.com) as part o
 ## Quick Start
 
 ```bash
-npx torrentclaw-mcp
+npx -y @torrentclaw/mcp@0.2.1
 ```
+
+The npm package is **`@torrentclaw/mcp`** (scoped). Pin the version so `npx` never resolves an unexpected release.
 
 No API key required (optional for higher rate limits).
 
@@ -60,7 +62,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "torrentclaw": {
       "command": "npx",
-      "args": ["-y", "torrentclaw-mcp"]
+      "args": ["-y", "@torrentclaw/mcp@0.2.1"]
     }
   }
 }
@@ -75,7 +77,7 @@ Add to `.mcp.json` or `~/.claude/settings.json`:
   "mcpServers": {
     "torrentclaw": {
       "command": "npx",
-      "args": ["-y", "torrentclaw-mcp"]
+      "args": ["-y", "@torrentclaw/mcp@0.2.1"]
     }
   }
 }
