@@ -8,8 +8,6 @@ function createMockClient(overrides: Partial<TorrentClawClient> = {}) {
     search: vi.fn(),
     getPopular: vi.fn(),
     getRecent: vi.fn(),
-    getWatchProviders: vi.fn(),
-    getCredits: vi.fn(),
     getStats: vi.fn(),
     getTorrentDownloadUrl: vi
       .fn()

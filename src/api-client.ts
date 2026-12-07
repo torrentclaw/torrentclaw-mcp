@@ -3,12 +3,8 @@ import type {
   SearchResponse,
   PopularResponse,
   RecentResponse,
-  WatchProvidersResponse,
-  CreditsResponse,
   StatsResponse,
   AutocompleteResponse,
-  TrackResponse,
-  ScanRequestResponse,
 } from "./types.js";
 
 export class ApiError extends Error {
@@ -190,27 +186,6 @@ export class TorrentClawClient {
     return data;
   }
 
-  private async postRequest<T>(
-    path: string,
-    body: Record<string, unknown>,
-  ): Promise<T> {
-    const url = new URL(path, this.baseUrl);
-    const headers = this.buildHeaders();
-    headers["Content-Type"] = "application/json";
-
-    const response = await this.fetchWithRetry(url.toString(), {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-    });
-
-    if (!response.ok) {
-      await this.handleErrorResponse(response);
-    }
-
-    return (await response.json()) as T;
-  }
-
   async search(params: SearchParams): Promise<SearchResponse> {
     return this.request<SearchResponse>("/api/v1/search", {
       q: params.query,
@@ -264,51 +239,8 @@ export class TorrentClawClient {
     });
   }
 
-  async getWatchProviders(
-    contentId: number,
-    country: string,
-  ): Promise<WatchProvidersResponse> {
-    return this.request<WatchProvidersResponse>(
-      `/api/v1/content/${contentId}/watch-providers`,
-      { country },
-    );
-  }
-
-  async getCredits(contentId: number): Promise<CreditsResponse> {
-    return this.request<CreditsResponse>(
-      `/api/v1/content/${contentId}/credits`,
-    );
-  }
-
   async getStats(): Promise<StatsResponse> {
     return this.request<StatsResponse>("/api/v1/stats");
-  }
-
-  async track(
-    infoHash: string,
-    action: "magnet" | "torrent_download" | "copy",
-  ): Promise<TrackResponse> {
-    return this.postRequest<TrackResponse>("/api/v1/track", {
-      infoHash,
-      action,
-    });
-  }
-
-  async submitScanRequest(
-    infoHash: string,
-    email: string,
-  ): Promise<ScanRequestResponse> {
-    return this.postRequest<ScanRequestResponse>("/api/v1/scan-request", {
-      infoHash,
-      email,
-      website: "",
-    });
-  }
-
-  async getScanStatus(infoHash: string): Promise<ScanRequestResponse> {
-    return this.request<ScanRequestResponse>(
-      `/api/v1/scan-request/${infoHash}`,
-    );
   }
 
   getTorrentDownloadUrl(infoHash: string): string {

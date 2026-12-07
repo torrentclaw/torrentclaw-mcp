@@ -10,7 +10,7 @@ export function registerGetPopular(
 ): void {
   server.tool(
     "get_popular",
-    "Get trending movies and TV shows ranked by user click count. Use when the user asks for recommendations, trending titles, or 'what's popular'. Returns a paginated list with title, year, type, ratings, and content_id. Note: results do NOT include torrents — to get torrents for a title, call search_content with its name.",
+    "Get trending movies and TV shows ranked by popularity (seeders and ratings). Use when the user asks for recommendations, trending titles, or 'what's popular'. Returns a paginated list with title, year, type, ratings, and content_id. Note: results do NOT include torrents — to get torrents for a title, call search_content with its name.",
     {
       limit: z
         .number()

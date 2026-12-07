@@ -144,23 +144,6 @@ describe("TorrentClawClient", () => {
     expect(calledUrl).toContain("locale=fr");
   });
 
-  it("calls correct endpoint for watch providers", async () => {
-    mockFetch({
-      contentId: 42,
-      country: "ES",
-      providers: { flatrate: [], rent: [], buy: [], free: [] },
-      attribution: "JustWatch",
-    });
-
-    const client = new TorrentClawClient();
-    await client.getWatchProviders(42, "ES");
-
-    const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
-    const calledUrl = fetchMock.mock.calls[0][0] as string;
-    expect(calledUrl).toContain("/api/v1/content/42/watch-providers");
-    expect(calledUrl).toContain("country=ES");
-  });
-
   it("calls correct endpoint for recent", async () => {
     mockFetch({ items: [], total: 0, page: 1, pageSize: 10 });
 
@@ -172,17 +155,6 @@ describe("TorrentClawClient", () => {
     expect(calledUrl).toContain("/api/v1/recent");
     expect(calledUrl).toContain("limit=10");
     expect(calledUrl).toContain("page=3");
-  });
-
-  it("calls correct endpoint for credits", async () => {
-    mockFetch({ contentId: 7, director: "Nolan", cast: [] });
-
-    const client = new TorrentClawClient();
-    await client.getCredits(7);
-
-    const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
-    const calledUrl = fetchMock.mock.calls[0][0] as string;
-    expect(calledUrl).toContain("/api/v1/content/7/credits");
   });
 
   it("calls correct endpoint for stats", async () => {
@@ -265,65 +237,6 @@ describe("TorrentClawClient", () => {
     expect(result.suggestions).toHaveLength(1);
   });
 
-  it("calls correct endpoint for track (POST)", async () => {
-    mockFetch({ ok: true });
-
-    const client = new TorrentClawClient();
-    const result = await client.track(
-      "abc123def456abc123def456abc123def456abc1",
-      "magnet",
-    );
-
-    const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
-    const calledUrl = fetchMock.mock.calls[0][0] as string;
-    const options = fetchMock.mock.calls[0][1] as RequestInit;
-    expect(calledUrl).toContain("/api/v1/track");
-    expect(options.method).toBe("POST");
-    expect(JSON.parse(options.body as string)).toEqual({
-      infoHash: "abc123def456abc123def456abc123def456abc1",
-      action: "magnet",
-    });
-    expect(result.ok).toBe(true);
-  });
-
-  it("calls correct endpoint for submitScanRequest (POST)", async () => {
-    mockFetch({ status: "pending" });
-
-    const client = new TorrentClawClient();
-    const result = await client.submitScanRequest(
-      "abc123def456abc123def456abc123def456abc1",
-      "test@example.com",
-    );
-
-    const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
-    const calledUrl = fetchMock.mock.calls[0][0] as string;
-    const options = fetchMock.mock.calls[0][1] as RequestInit;
-    expect(calledUrl).toContain("/api/v1/scan-request");
-    expect(options.method).toBe("POST");
-    expect(JSON.parse(options.body as string)).toEqual({
-      infoHash: "abc123def456abc123def456abc123def456abc1",
-      email: "test@example.com",
-      website: "",
-    });
-    expect(result.status).toBe("pending");
-  });
-
-  it("calls correct endpoint for getScanStatus", async () => {
-    mockFetch({ status: "completed", source: "scan_request" });
-
-    const client = new TorrentClawClient();
-    const result = await client.getScanStatus(
-      "abc123def456abc123def456abc123def456abc1",
-    );
-
-    const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>;
-    const calledUrl = fetchMock.mock.calls[0][0] as string;
-    expect(calledUrl).toContain(
-      "/api/v1/scan-request/abc123def456abc123def456abc123def456abc1",
-    );
-    expect(result.status).toBe("completed");
-  });
-
   it("retries on 429 and succeeds", async () => {
     mockFetchError("Too many requests", 429);
     mockFetch({ total: 1, page: 1, pageSize: 10, results: [] });
@@ -348,14 +261,5 @@ describe("TorrentClawClient", () => {
     const options = fetchMock.mock.calls[0][1] as RequestInit;
     const headers = options.headers as Record<string, string>;
     expect(headers["Authorization"]).toBe("Bearer test-api-key-123");
-  });
-
-  it("throws ApiError on POST 400 response", async () => {
-    mockFetchError("Invalid body", 400);
-
-    const client = new TorrentClawClient();
-    await expect(
-      client.track("abc123def456abc123def456abc123def456abc1", "magnet"),
-    ).rejects.toThrow(ApiError);
   });
 });

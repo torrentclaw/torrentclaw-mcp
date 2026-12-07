@@ -5,7 +5,7 @@ This package only exists so that `npx torrentclaw-mcp` cannot be squatted. It de
 Use the official package directly:
 
 ```bash
-npx -y @torrentclaw/mcp@0.2.3
+npx -y @torrentclaw/mcp@0.2.4
 ```
 
 Docs: https://github.com/torrentclaw/torrentclaw-mcp#readme

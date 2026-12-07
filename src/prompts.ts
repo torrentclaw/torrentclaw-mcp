@@ -63,7 +63,7 @@ Apply these practices to make results actionable and user-friendly.`,
           role: "user",
           content: {
             type: "text",
-            text: `Search for the movie "${title}" using search_content with type="movie". Present the results with clickable magnet links using markdown format [📥 Download](magnet:...), include the content URL for more details, and show quality/size/seeders clearly. If results are found, also call get_watch_providers with the content_id to check streaming availability.`,
+            text: `Search for the movie "${title}" using search_content with type="movie" and country="US". Present the results with clickable magnet links using markdown format [📥 Download](magnet:...), include the content URL for more details, show quality/size/seeders clearly, and list the streaming availability included in the results.`,
           },
         },
       ],

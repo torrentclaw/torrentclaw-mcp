@@ -8,8 +8,6 @@ function createMockClient(overrides: Partial<TorrentClawClient> = {}) {
     search: vi.fn(),
     getPopular: vi.fn(),
     getRecent: vi.fn(),
-    getWatchProviders: vi.fn(),
-    getCredits: vi.fn(),
     getStats: vi.fn(),
     getTorrentDownloadUrl: vi.fn(),
     ...overrides,
@@ -29,7 +27,7 @@ describe("get_popular tool", () => {
             posterUrl: null,
             ratingImdb: "8.0",
             ratingTmdb: "7.5",
-            clickCount: 200,
+            maxSeeders: 200,
           },
         ],
         total: 1,
@@ -44,7 +42,7 @@ describe("get_popular tool", () => {
     const result = await handler({ limit: 5 });
 
     expect(result.content[0].text).toContain("Popular Movie");
-    expect(result.content[0].text).toContain("200 clicks");
+    expect(result.content[0].text).toContain("200 seeders");
   });
 
   it("defaults limit to 12", async () => {

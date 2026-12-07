@@ -1482,29 +1482,31 @@ describe("formatPopularResults", () => {
     expect(formatPopularResults(response)).toContain("No popular content");
   });
 
-  it("formats popular items with click counts", () => {
+  it("formats popular items with seeders and omits them when missing", () => {
+    const item = {
+      id: 1,
+      title: "Popular Movie",
+      year: 2024,
+      contentType: "movie",
+      posterUrl: null,
+      ratingImdb: "7.5",
+      ratingTmdb: "7.2",
+    };
     const response: PopularResponse = {
       items: [
-        {
-          id: 1,
-          title: "Popular Movie",
-          year: 2024,
-          contentType: "movie",
-          posterUrl: null,
-          ratingImdb: "7.5",
-          ratingTmdb: "7.2",
-          clickCount: 150,
-        },
+        { ...item, maxSeeders: 150 },
+        { ...item, id: 2 },
       ],
-      total: 1,
+      total: 2,
       page: 1,
       pageSize: 10,
     };
 
     const text = formatPopularResults(response);
     expect(text).toContain("Popular Movie (2024) [movie]");
-    expect(text).toContain("150 clicks");
-    expect(text).toContain("ID: 1");
+    expect(text).toContain("150 seeders — ID: 1");
+    expect(text).not.toContain("undefined");
+    expect(text).toContain("ID: 2");
   });
 });
 

@@ -158,9 +158,7 @@ function formatResult(
     if (providers.length > 0) lines.push(`   ${providers.join(" | ")}`);
   }
 
-  lines.push(
-    `   Content ID: ${r.id} — use with get_watch_providers(content_id=${r.id}) or get_credits(content_id=${r.id})`,
-  );
+  lines.push(`   Content ID: ${r.id}`);
   if (r.imdbId) lines.push(`   IMDb: ${r.imdbId}`);
   if (r.contentUrl) lines.push(`   URL: ${r.contentUrl}`);
 
@@ -204,7 +202,9 @@ export function formatSearchResults(
 function formatPopularItem(item: PopularItem, index: number): string {
   const yearStr = item.year ? ` (${item.year})` : "";
   const rating = formatRating(item.ratingImdb, item.ratingTmdb);
-  return `${index}. ${item.title}${yearStr} [${item.contentType}] — ${rating} — ${item.clickCount} clicks — ID: ${item.id}`;
+  const seeders =
+    typeof item.maxSeeders === "number" ? ` — ${item.maxSeeders} seeders` : "";
+  return `${index}. ${item.title}${yearStr} [${item.contentType}] — ${rating}${seeders} — ID: ${item.id}`;
 }
 
 export function formatPopularResults(data: PopularResponse): string {

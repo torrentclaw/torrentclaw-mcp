@@ -9,13 +9,8 @@ function createMockClient(overrides: Partial<TorrentClawClient> = {}) {
     autocomplete: vi.fn(),
     getPopular: vi.fn(),
     getRecent: vi.fn(),
-    getWatchProviders: vi.fn(),
-    getCredits: vi.fn(),
     getStats: vi.fn(),
     getTorrentDownloadUrl: vi.fn(),
-    track: vi.fn(),
-    submitScanRequest: vi.fn(),
-    getScanStatus: vi.fn(),
     ...overrides,
   } as unknown as TorrentClawClient;
 }

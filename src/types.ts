@@ -111,22 +111,6 @@ export interface AutocompleteResponse {
   suggestions: AutocompleteItem[];
 }
 
-export interface TrackRequest {
-  infoHash: string;
-  action: "magnet" | "torrent_download" | "copy";
-}
-
-export interface TrackResponse {
-  ok: boolean;
-}
-
-export interface ScanRequestResponse {
-  status: string;
-  source?: string;
-  createdAt?: string;
-  completedAt?: string;
-}
-
 export interface PopularItem {
   id: number;
   title: string;
@@ -135,7 +119,7 @@ export interface PopularItem {
   posterUrl: string | null;
   ratingImdb: string | null;
   ratingTmdb: string | null;
-  clickCount: number;
+  maxSeeders?: number;
 }
 
 export interface PopularResponse {
@@ -161,44 +145,6 @@ export interface RecentResponse {
   total: number;
   page: number;
   pageSize: number;
-}
-
-export interface CastMember {
-  name: string;
-  character: string;
-  profileUrl: string | null;
-}
-
-export interface CreditsResponse {
-  contentId: number;
-  director: string | null;
-  cast: CastMember[];
-}
-
-export interface WatchProviderItem {
-  providerId: number;
-  name: string;
-  logo: string | null;
-  link: string | null;
-  displayPriority: number;
-}
-
-export interface WatchProviders {
-  flatrate: WatchProviderItem[];
-  rent: WatchProviderItem[];
-  buy: WatchProviderItem[];
-  free: WatchProviderItem[];
-}
-
-export interface WatchProvidersResponse {
-  contentId: number;
-  country: string;
-  providers: WatchProviders;
-  vpnSuggestion?: {
-    availableIn: string[];
-    affiliateUrl: string;
-  };
-  attribution: string;
 }
 
 export interface StatsResponse {

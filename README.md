@@ -7,12 +7,12 @@
 
 TorrentClaw is a torrent search engine for movies and TV shows that aggregates 30+ sources and verifies what is really inside each file with TrueSpec, available on the web, as a Stremio addon, as Torznab for Sonarr/Radarr, and through its API and MCP server.
 
-**torrentclaw-mcp** (`@torrentclaw/mcp`) is the official [Model Context Protocol](https://modelcontextprotocol.io/) server for [TorrentClaw](https://torrentclaw.com). It is for people who use AI assistants such as Claude Desktop, Claude Code, Cursor or VS Code and want them to find movies and TV shows, compare torrent releases by verified quality, get magnet links and check where a title is streaming. It runs locally over stdio (`npx -y @torrentclaw/mcp@0.2.3`) and calls the public TorrentClaw API at `https://torrentclaw.com`; it does not download anything itself. Search works without an API key, but a free TorrentClaw API key (`TORRENTCLAW_API_KEY`, from https://torrentclaw.com/register) is recommended: without it results omit info hashes and magnet links, and rate limits are lower. To download, organize and play what you find, use [unarr](https://unarr.app): one app to discover, organize and play movies and series from the sources you connect, with an optional agent on your PC or NAS that streams your library to any screen. TorrentClaw PRO includes an unarr+ account.
+**torrentclaw-mcp** (`@torrentclaw/mcp`) is the official [Model Context Protocol](https://modelcontextprotocol.io/) server for [TorrentClaw](https://torrentclaw.com). It is for people who use AI assistants such as Claude Desktop, Claude Code, Cursor or VS Code and want them to find movies and TV shows, compare torrent releases by verified quality, get magnet links and check where a title is streaming. It runs locally over stdio (`npx -y @torrentclaw/mcp@0.2.4`) and calls the public TorrentClaw API at `https://torrentclaw.com`; it does not download anything itself. Search works without an API key, but a free TorrentClaw API key (`TORRENTCLAW_API_KEY`, from https://torrentclaw.com/register) is recommended: without it results omit info hashes and magnet links, and rate limits are lower. To download, organize and play what you find, use [unarr](https://unarr.app): one app to discover, organize and play movies and series from the sources you connect, with an optional agent on your PC or NAS that streams your library to any screen. TorrentClaw PRO includes an unarr+ account.
 
 ## Quick Start
 
 ```bash
-TORRENTCLAW_API_KEY=your-key npx -y @torrentclaw/mcp@0.2.3
+TORRENTCLAW_API_KEY=your-key npx -y @torrentclaw/mcp@0.2.4
 ```
 
 The npm package is **`@torrentclaw/mcp`** (scoped). Pin the version so `npx` never resolves an unexpected release.
@@ -23,18 +23,15 @@ An API key is **recommended**: get a free one at https://torrentclaw.com/registe
 
 ### Tools
 
-| Tool                  | Description                                                                                                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `search_content`      | Search movies/shows with filters (query, type, genre, year, rating, quality, language, audio, HDR, season, episode, sort). Returns torrents, magnet links, and optional streaming info. |
-| `autocomplete`        | Type-ahead search suggestions (up to 8 results). Use to validate titles before a full search.                                                                                           |
-| `get_popular`         | Get popular content ranked by user clicks                                                                                                                                               |
-| `get_recent`          | Get recently added content                                                                                                                                                              |
-| `get_watch_providers` | Streaming availability by country (Netflix, Disney+, etc.)                                                                                                                              |
-| `get_credits`         | Cast and director for a title                                                                                                                                                           |
-| `get_torrent_url`     | Get .torrent file download URL from info hash                                                                                                                                           |
-| `track_interaction`   | Track user interaction with a torrent (magnet click, download, copy)                                                                                                                    |
-| `submit_scan_request` | Submit a torrent for audio/video quality analysis via [TrueSpec](https://github.com/torrentclaw/truespec)                                                                               |
-| `get_scan_status`     | Check the status of a torrent scan request                                                                                                                                              |
+| Tool              | Description                                                                                                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search_content`  | Search movies/shows with filters (query, type, genre, year, rating, quality, language, audio, HDR, season, episode, sort). Returns torrents, magnet links, and optional streaming info. |
+| `autocomplete`    | Type-ahead search suggestions (up to 8 results). Use to validate titles before a full search.                                                                                           |
+| `get_popular`     | Get popular content ranked by seeders and ratings                                                                                                                                       |
+| `get_recent`      | Get recently added content                                                                                                                                                              |
+| `get_torrent_url` | Get .torrent file download URL from info hash                                                                                                                                           |
+
+Pass `country` (e.g. `US`, `ES`) to `search_content` to include where each title is available to stream, rent or buy.
 
 ### Resources
 
@@ -64,7 +61,7 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "torrentclaw": {
       "command": "npx",
-      "args": ["-y", "@torrentclaw/mcp@0.2.3"],
+      "args": ["-y", "@torrentclaw/mcp@0.2.4"],
       "env": { "TORRENTCLAW_API_KEY": "your-key" }
     }
   }
@@ -80,7 +77,7 @@ Add to `.mcp.json` or `~/.claude/settings.json`:
   "mcpServers": {
     "torrentclaw": {
       "command": "npx",
-      "args": ["-y", "@torrentclaw/mcp@0.2.3"],
+      "args": ["-y", "@torrentclaw/mcp@0.2.4"],
       "env": { "TORRENTCLAW_API_KEY": "your-key" }
     }
   }
@@ -126,17 +123,12 @@ Results come from TorrentClaw, which aggregates 30+ sources, matches them to TMD
 │   │   ├── autocomplete.ts
 │   │   ├── get-popular.ts
 │   │   ├── get-recent.ts
-│   │   ├── get-watch-providers.ts
-│   │   ├── get-credits.ts
-│   │   ├── get-torrent-url.ts
-│   │   ├── track-interaction.ts
-│   │   └── scan-request.ts
+│   │   └── get-torrent-url.ts
 │   ├── formatters/           # Output formatting
-│   │   ├── content.ts
-│   │   ├── providers.ts
-│   │   └── credits.ts
+│   │   └── content.ts
 │   └── resources/            # MCP resources
-│       └── stats.ts
+│       ├── stats.ts
+│       └── presentation-guide.ts
 ├── tests/                    # Test suite (vitest)
 ├── .github/workflows/        # CI/CD (lint, build, test, release)
 ├── .husky/                   # Git hooks (commit lint, prettier)
