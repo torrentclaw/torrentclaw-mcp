@@ -1,6 +1,6 @@
 {
   "name": "@torrentclaw/mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "mcpName": "io.github.torrentclaw/torrentclaw-mcp",
   "description": "Official TorrentClaw MCP server. TorrentClaw is a torrent search engine for movies and TV shows that aggregates 30+ sources and verifies what is really inside each file with TrueSpec, available on the web, as a Stremio addon, as Torznab for Sonarr/Radarr, and through its API and MCP server.",
   "type": "module",

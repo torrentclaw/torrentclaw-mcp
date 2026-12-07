@@ -9,12 +9,12 @@
     "id": "1156306880"
   },
   "websiteUrl": "https://torrentclaw.com/mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@torrentclaw/mcp",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "transport": {
         "type": "stdio"
       },

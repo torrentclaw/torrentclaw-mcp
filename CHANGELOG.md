@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.4](https://github.com/torrentclaw/torrentclaw-mcp/compare/v0.2.3...v0.2.4) (2026-12-07)
+
+### Features
+
+- prepare official MCP Registry listing and canonical README ([e4a7446](https://github.com/torrentclaw/torrentclaw-mcp/commit/e4a74467a0bfd96352facdf18febba364ae00c29))
+
+### Bug Fixes
+
+- drop tools whose API endpoints were removed ([99b5522](https://github.com/torrentclaw/torrentclaw-mcp/commit/99b5522e9568c285ee6057539b85ebc59c3ef450))
+
 ## [0.2.3](https://github.com/torrentclaw/torrentclaw-mcp/compare/v0.2.2...v0.2.3) (2026-11-28)
 
 ### Bug Fixes
