@@ -1,3 +1,5 @@
+import { createRequire } from "node:module";
+
 const PRIVATE_IP_PATTERNS = [
   /^localhost$/i,
   /^127\.\d+\.\d+\.\d+$/,
@@ -39,5 +41,8 @@ export const config = {
     process.env.TORRENTCLAW_API_URL || "https://torrentclaw.com",
   ),
   apiKey: process.env.TORRENTCLAW_API_KEY || undefined,
-  version: process.env.npm_package_version || "1.0.0",
+  // package.json ships with the npm package and sits one level above src/ and build/.
+  version: (
+    createRequire(import.meta.url)("../package.json") as { version: string }
+  ).version,
 } as const;

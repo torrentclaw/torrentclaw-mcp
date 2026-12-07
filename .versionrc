@@ -1,4 +1,9 @@
 {
+  "bumpFiles": [
+    { "filename": "package.json", "type": "json" },
+    { "filename": "package-lock.json", "type": "json" },
+    { "filename": "server.json", "updater": "scripts/server-json-version.cjs" }
+  ],
   "types": [
     { "type": "feat", "section": "Features" },
     { "type": "fix", "section": "Bug Fixes" },

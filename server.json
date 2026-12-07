@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.torrentclaw/torrentclaw-mcp",
+  "title": "TorrentClaw",
+  "description": "Search movies and TV shows across 30+ torrent sources with TrueSpec-verified quality and streaming.",
+  "repository": {
+    "url": "https://github.com/torrentclaw/torrentclaw-mcp",
+    "source": "github",
+    "id": "1156306880"
+  },
+  "websiteUrl": "https://torrentclaw.com/mcp",
+  "version": "0.2.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@torrentclaw/mcp",
+      "version": "0.2.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TORRENTCLAW_API_KEY",
+          "description": "Free API key from https://torrentclaw.com/register. Recommended: without it results omit info hashes and magnet links.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "TORRENTCLAW_API_URL",
+          "description": "Base URL of the TorrentClaw API.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "https://torrentclaw.com"
+        }
+      ]
+    }
+  ]
+}
