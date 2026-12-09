@@ -1,1 +1,19 @@
-runtime: "typescript"
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      TORRENTCLAW_API_KEY:
+        type: string
+        description: Free API key from torrentclaw.com (optional; required for magnet links)
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@torrentclaw/mcp"],
+      env: config.TORRENTCLAW_API_KEY
+        ? { TORRENTCLAW_API_KEY: config.TORRENTCLAW_API_KEY }
+        : {},
+    })
+  exampleConfig:
+    TORRENTCLAW_API_KEY: ""
