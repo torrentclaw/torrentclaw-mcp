@@ -36,7 +36,14 @@ jobs:
         run: npm test
 
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        # Skip when this version is already on npm so a failed release can be re-run
+        run: |
+          spec="$(node -p 'const p=require("./package.json"); p.name+"@"+p.version')"
+          if npm view "$spec" version >/dev/null 2>&1; then
+            echo "$spec already published, skipping"
+          else
+            npm publish --provenance --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
@@ -59,7 +66,10 @@ jobs:
           rm -f "$archive" "$archive.sigstore.json"
 
       - name: Publish to MCP Registry
+        # The registry validates the npm package, which can take a few minutes to appear
         run: |
+          spec="$(node -p 'const p=require("./package.json"); p.name+"@"+p.version')"
+          for i in $(seq 1 30); do npm view "$spec" version --prefer-online >/dev/null 2>&1 && break; sleep 10; done
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
 
