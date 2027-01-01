@@ -69,7 +69,7 @@ jobs:
         # The registry validates the npm package, which can take a few minutes to appear
         run: |
           spec="$(node -p 'const p=require("./package.json"); p.name+"@"+p.version')"
-          for i in $(seq 1 30); do npm view "$spec" version --prefer-online >/dev/null 2>&1 && break; sleep 10; done
+          for _ in $(seq 1 30); do npm view "$spec" version --prefer-online >/dev/null 2>&1 && break; sleep 10; done
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
 
